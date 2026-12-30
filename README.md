@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="https://img.shields.io/github/last-commit/marianaobmorais/cub3d?color=%2312bab9&style=flat-square"/>
+	<img src="https://img.shields.io/github/last-commit/joseevilasio/inception_42?color=%2312bab9&style=flat-square"/>
 </p>
 
 # Inception
@@ -8,7 +8,15 @@
 
 ## About
 
-SOON
+Inception is a system administration project from 42 School. It builds a small web infrastructure from scratch with Docker Compose, using custom images instead of ready-made ones.
+
+Three services run in separate containers on a private bridge network:
+
+- **NGINX**: the only entry point, serving HTTPS on port 443 with a self-signed certificate.
+- **WordPress**: the application, running behind NGINX.
+- **MariaDB**: the database, reachable only from inside the network.
+
+Data is kept in two bind-mounted volumes (site files and database), and passwords are passed to the containers as Docker secrets instead of environment variables.
 
 ## Build
 
@@ -29,7 +37,8 @@ make
 > The files in `secrets/` and `srcs/.env` hold demo credentials for a local environment only. They are not used anywhere else. Replace them with your own values before running this outside your machine.
 
 ## Usage
- SOON
+
+After `make`, open `https://<your DOMAIN_NAME>` in the browser. The domain is set in `srcs/.env` and must point to `127.0.0.1` in your `/etc/hosts`.
 
 ## The Norm
 
