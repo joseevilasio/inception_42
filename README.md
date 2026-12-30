@@ -25,6 +25,9 @@ Run `make` to compile the program:
 make
 ```
 
+> [!NOTE]
+> The files in `secrets/` and `srcs/.env` hold demo credentials for a local environment only. They are not used anywhere else. Replace them with your own values before running this outside your machine.
+
 ## Usage
  SOON
 
